@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Chat Adulto Mayor</title>
+</head>
+<body>
+    <h1>Chat con IA</h1>
+    <div id="chat"></div>
+
+    <script>
+        async function sendMessage(msg) {
+            const res = await fetch("/api/chat.js", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: msg })
+            });
+            const data = await res.json();
+            alert("IA responde: " + data.reply);
+        }
+        sendMessage("Hola");
+    </script>
+</body>
+</html>
